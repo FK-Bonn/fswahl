@@ -227,7 +227,8 @@ watch(() => electionProperties.value.dateStart, async (newValue, oldValue) => {
   <p class="text-muted">
     An mindestens drei Tagen vor der gemeinsamen Frist zur Einreichung von Kandidaturen,
     zur Einreichung von Briefwahlanträgen, und
-    zur Einreichung von Einsprüchen gegen das Wählendenverzeichnis.
+    zur Einreichung von Einsprüchen gegen das Wählendenverzeichnis,
+    und nach dem Stichtag für die Wahlberechtigung ({{calculatedElectionProperties.eligibilityDeadline || '?'}}).
   </p>
 
   <table id="wvz_table" class="table table-striped table-hover">

@@ -4,6 +4,7 @@ import {
   checkAtLeastThreeElectoralRegisterDates,
   checkConstitutiveAssemblyDate,
   checkCountingAfterElectionEnd,
+  checkElectoralRegisterDatesAfterEligibilityDeadline,
   checkElectoralRegisterDatesAreWorkdays,
   checkElectoralRegisterDatesBeforeMainDeadline,
   checkFirstDayIsMonTueWed,
@@ -13,7 +14,7 @@ import {
   checkMainDeadline,
   checkPollingStationExistsForEachDay,
   checkPollingStationsOnElectionDays,
-  checkThreeToFiveDays
+  checkThreeToFiveDays,
 } from "~/utils/validation";
 
 const electionProperties = useElectionProperties();
@@ -44,6 +45,9 @@ const collectErrors = () => {
   }
   if(!checkElectoralRegisterDatesBeforeMainDeadline(electionProperties.value)){
     errors.push('Das Wählendenverzeichnis muss vor der gemeinsamen Frist zur Einreichung von Kandidaturen, zur Einreichung von Briefwahlanträgen, und zur Einreichung von Einsprüchen gegen das Wählendenverzeichnis ausliegen')
+  }
+  if(!checkElectoralRegisterDatesAfterEligibilityDeadline(electionProperties.value, prop.value)){
+    errors.push('Das Wählendenverzeichnis kann nicht vor dem Stichtag für die Wahlberechtigung ausliegen')
   }
   if (!checkPollingStationExistsForEachDay(electionProperties.value)) {
     errors.push('An jedem Wahltag muss ein Wahllokal geöffnet sein')

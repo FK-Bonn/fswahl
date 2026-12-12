@@ -16,6 +16,15 @@ export class PropertyCalculator {
         return '';
     }
 
+    private beforeElectionIsoString(numberOfDays: number): string {
+        if (this.properties.dateStart) {
+            const date = new Date(this.properties.dateStart);
+            date.setDate(date.getDate() - numberOfDays)
+            return date.toISOString().substring(0, 10);
+        }
+        return '';
+    }
+
     private afterElection(numberOfDays: number): string {
         if (this.properties.plenum) {
             if (this.properties.dateStart) {
@@ -64,6 +73,9 @@ export class PropertyCalculator {
 
     get eligibilityDeadline(): string {
         return this.beforeElection(30);
+    }
+    get eligibilityDeadlineIsoString(): string {
+        return this.beforeElectionIsoString(30);
     }
 
     get firstCommitteeMeeting(): string {

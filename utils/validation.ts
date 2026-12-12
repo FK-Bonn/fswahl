@@ -172,6 +172,20 @@ export const checkElectoralRegisterDatesBeforeMainDeadline = (prop: ElectionProp
     }
     return true;
 }
+// All days for checking the electoral register are on or after the eligibility deadline
+export const checkElectoralRegisterDatesAfterEligibilityDeadline = (prop: ElectionProperties, calc: PropertyCalculator) => {
+    const eligibilityDeadline = calc.eligibilityDeadlineIsoString;
+    if (eligibilityDeadline) {
+        for (let item of prop.electoralRegisterPlaces) {
+            if (item.date) {
+                if (item.date < eligibilityDeadline) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
 // the counting is on or after the last election day
 export const checkCountingAfterElectionEnd = (prop: ElectionProperties, calc: PropertyCalculator) => {
     if (calc.checkPlenum && prop.plenum) {
