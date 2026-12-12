@@ -5,7 +5,7 @@
 name: Deploy Nuxt site to Pages
 
 env:
-  NUXT_APP_BASE_URL: '/fswahl/'
+  NUXT_APP_BASE_URL: '/'
 
 on:
   push:
